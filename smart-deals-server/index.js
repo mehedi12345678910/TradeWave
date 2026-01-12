@@ -50,15 +50,7 @@ const port = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-// const uri =
-//   "mongodb+srv://smartDB:OphglTfo5ElH27ut@cluster0.1ejwnc7.mongodb.net/?appName=Cluster0";
-const client = new MongoClient(uri, {
-  serverApi: {
-    version: ServerApiVersion.v1,
-    strict: true,
-    deprecationErrors: true,
-  },
-});
+
 
 app.get("/", (req, res) => {
   res.send("Hello World!");
@@ -73,7 +65,8 @@ async function run() {
     const productsCollection = db.collection("products");
     const bidsCollection = db.collection("bids");
     const usersCollection=db.collection('users');
-
+   
+    // users apis
     app.post('/users',async(req,res)=>{
       const newUser=req.body;
 
@@ -91,7 +84,7 @@ async function run() {
 
     
     })
-
+    // Product Apis
     app.get("/products", async (req, res) => {
       console.log(req.query);
       const email = req.query.email;
@@ -103,6 +96,13 @@ async function run() {
       const result = await cursor.toArray();
       res.send(result);
     });
+  //  latest product
+
+    app.get('/latest-products',async(req,res)=>{
+      const cursor=productsCollection.find().sort({created_at:-1}).limit(6);
+      const result=await cursor.toArray();
+      res.send(result)
+    })
 
     app.get("/products/:id", async (req, res) => {
       const id = req.params.id;

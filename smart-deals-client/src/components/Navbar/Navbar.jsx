@@ -35,7 +35,7 @@ const Navbar = () => {
         {links}
       </ul>
     </div>
-    <a className="btn btn-ghost text-xl">Smart<span className=''>Deals</span></a>
+    <Link to={'/'} className="btn btn-ghost text-xl">Smart<span className=''>Deals</span></Link>
   </div>
   <div className="navbar-center hidden lg:flex">
     <ul className="menu menu-horizontal px-1">
@@ -44,7 +44,7 @@ const Navbar = () => {
   </div>
   <div className="navbar-end">
   {user? 
-          <a onClick={handleSignOut} className="btn">Sign Out</a>:
+          <a onClick={handleSignOut} className="btn btn-primary">Sign Out</a>:
           <Link to={'/register'} className="btn">Login</Link>
   }
   </div>
